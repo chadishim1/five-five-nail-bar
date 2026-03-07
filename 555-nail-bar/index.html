@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5:5 Nail Bar | Tucson's Premier Nail Salon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --neon-pink: #ff00ff; --neon-pink-glow: rgba(255,0,255,0.6); --neon-yellow: #ccff00; --neon-yellow-glow: rgba(204,255,0,0.6); --dark-bg: #0d0d0d; --dark-card: #1a1a1a; --dark-surface: #252525; --text-primary: #fff; --text-secondary: #a0a0a0; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--dark-bg); color: var(--text-primary); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Orbitron', sans-serif; }
+        .neon-pink { color: var(--neon-pink); text-shadow: 0 0 5px var(--neon-pink), 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink); }
+        .neon-yellow { color: var(--neon-yellow); text-shadow: 0 0 5px var(--neon-yellow), 0 0 10px var(--neon-yellow), 0 0 20px var(--neon-yellow); }
+        
+        nav { position: fixed; top: 0; width: 100%; background: rgba(13,13,13,0.95); backdrop-filter: blur(10px); z-index: 1000; padding: 1rem 0; border-bottom: 1px solid var(--dark-surface); }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Orbitron', sans-serif; text-decoration: none; font-weight: 700; font-size: 1.4rem; letter-spacing: 2px; }
+        .logo-55 { color: var(--neon-pink); text-shadow: 0 0 5px var(--neon-pink), 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink); }
+        .logo-nailbar { color: var(--neon-yellow); text-shadow: 0 0 5px var(--neon-yellow), 0 0 10px var(--neon-yellow), 0 0 20px var(--neon-yellow); }
+        .cart-btn { background: linear-gradient(135deg, var(--neon-pink), #ff33cc); color: white; border: none; padding: 0.5rem 1.2rem; border-radius: 25px; cursor: pointer; font-weight: 600; font-family: 'Orbitron', sans-serif; font-size: 0.8rem; letter-spacing: 1px; box-shadow: 0 0 15px rgba(255,0,255,0.4); }
+        
+        .hero { min-height: 95vh; background: linear-gradient(135deg, rgba(255,0,255,0.05) 0%, transparent 50%, rgba(204,255,0,0.05) 100%), var(--dark-bg); display: flex; align-items: center; justify-content: center; text-align: center; padding: 6rem 1.5rem; position: relative; }
+        .hero h1 { font-size: clamp(3rem, 9vw, 6rem); margin-bottom: 1rem; font-weight: 900; letter-spacing: 4px; line-height: 1; }
+        .hero-55 { display: block; font-size: 1.4em; }
+        .hero-nailbar { display: block; font-size: 0.5em; letter-spacing: 12px; margin-top: 0.5rem; color: var(--neon-yellow); text-shadow: 0 0 5px var(--neon-yellow), 0 0 10px var(--neon-yellow), 0 0 20px var(--neon-yellow), 0 0 40px var(--neon-yellow-glow); }
+        .hero p { font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+        .btn-primary { background: linear-gradient(135deg, var(--neon-pink), #ff33cc); color: white; padding: 1rem 2.5rem; border-radius: 50px; text-decoration: none; font-weight: 600; display: inline-block; font-family: 'Orbitron', sans-serif; letter-spacing: 2px; box-shadow: 0 0 20px rgba(255,0,255,0.4); }
+        .hero-info { margin-top: 3rem; display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; font-size: 0.95rem; }
+        .hero-info span { background: var(--dark-card); padding: 0.6rem 1.2rem; border-radius: 20px; border: 1px solid var(--dark-surface); color: var(--text-secondary); }
+        
+        .quick-book { background: var(--dark-card); padding: 3rem 1rem; border-top: 1px solid var(--dark-surface); border-bottom: 1px solid var(--dark-surface); }
+        .section-header { text-align: center; margin-bottom: 2rem; }
+        .section-header h2 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .section-header p { color: var(--text-secondary); font-size: 0.9rem; }
+        
+        .card-stack { position: relative; height: 450px; max-width: 360px; margin: 0 auto 1.5rem; }
+        .service-card { position: absolute; width: 100%; height: 100%; background: var(--dark-surface); border-radius: 20px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,0.5); cursor: grab; transition: transform 0.3s, opacity 0.3s; border: 1px solid rgba(255,0,255,0.1); }
+        .service-card:not(.active) { transform: scale(0.95) translateY(10px); opacity: 0.7; z-index: 0; }
+        .service-card.active { z-index: 10; box-shadow: 0 8px 30px rgba(0,0,0,0.5), 0 0 30px rgba(255,0,255,0.15); }
+        .card-image { height: 65%; position: relative; }
+        .card-image img { width: 100%; height: 100%; object-fit: cover; }
+        .card-image::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 50%; background: linear-gradient(transparent, var(--dark-surface)); }
+        .card-content { padding: 1.25rem; height: 35%; display: flex; flex-direction: column; justify-content: center; }
+        .card-content h3 { font-size: 1.4rem; margin-bottom: 0.4rem; }
+        .card-content p { color: var(--text-secondary); font-size: 0.9rem; }
+        
+        .card-controls { display: flex; justify-content: center; gap: 2rem; margin-bottom: 1rem; }
+        .control-btn { width: 65px; height: 65px; border-radius: 50%; border: 2px solid; font-size: 1.5rem; cursor: pointer; background: transparent; transition: all 0.3s ease; }
+        .control-btn.skip { border-color: #ff4444; color: #ff4444; }
+        .control-btn.book { border-color: var(--neon-yellow); color: var(--neon-yellow); }
+        .hint { text-align: center; color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem; }
+        
+        .preview-section { padding: 4rem 1rem; text-align: center; background: var(--dark-bg); }
+        .preview-section h3 { font-size: 1.5rem; margin-bottom: 1.5rem; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 600px; margin: 0 auto 1.5rem; }
+        .preview-img { aspect-ratio: 1; border-radius: 12px; overflow: hidden; border: 2px solid var(--dark-surface); display: flex; align-items: center; justify-content: center; background: var(--dark-card); color: var(--text-secondary); font-size: 0.75rem; text-align: center; padding: 0.5rem; }
+        .preview-section a { color: var(--neon-pink); text-decoration: none; font-weight: 600; }
+        
+        .contact { background: var(--dark-card); padding: 3rem 1rem; text-align: center; border-top: 1px solid var(--dark-surface); }
+        .contact h3 { font-size: 1.3rem; margin-bottom: 1rem; }
+        .contact p { font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .contact a { color: var(--neon-yellow); text-decoration: none; }
+        
+        footer { background: var(--dark-bg); color: var(--text-secondary); text-align: center; padding: 1.5rem; font-size: 0.8rem; border-top: 1px solid var(--dark-surface); }
+        
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 2000; display: none; align-items: flex-end; justify-content: center; backdrop-filter: blur(5px); }
+        .modal-overlay.visible { display: flex; }
+        .modal { background: var(--dark-card); border-radius: 20px 20px 0 0; width: 100%; max-width: 450px; max-height: 85vh; overflow-y: auto; border: 1px solid var(--dark-surface); }
+        .modal-header { padding: 1.25rem; border-bottom: 1px solid var(--dark-surface); display: flex; justify-content: space-between; align-items: center; }
+        .modal-header button { background: none; border: none; color: var(--text-secondary); font-size: 1.2rem; cursor: pointer; }
+        .modal-body { padding: 1.25rem
